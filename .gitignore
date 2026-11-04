@@ -1,0 +1,17 @@
+# Variables de entorno
+.env
+.env.*
+
+# Laravel
+/backend/vendor/
+/backend/node_modules/
+/backend/storage/*.key
+
+# Vue
+/frontend/node_modules/
+/frontend/dist/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
