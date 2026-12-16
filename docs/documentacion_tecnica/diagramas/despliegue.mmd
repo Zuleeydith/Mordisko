@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph Host[Equipo de desarrollo]
+    Browser[Navegador]
+    Vite[Node/Vite frontend]
+    Browser --> Vite
+  end
+  subgraph Compose[Docker Compose]
+    PHP[Backend Laravel PHP 8.3\npuerto host 8000]
+    PG[(PostgreSQL 17\npuerto host 5432)]
+    PGA[pgAdmin latest\npuerto host 5050]
+    PHP -->|db:5432| PG
+    PGA --> PG
+  end
+  Vite -->|proxy /api a localhost:8000| PHP
+  Browser -->|administración opcional| PGA
+  Vol[(postgres_data)] --> PG
+  PVol[(pgadmin_data)] --> PGA
+  Source[Bind mount backend/] --> PHP

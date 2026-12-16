@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor Cliente
+  participant UI as ConfirmOrderView
+  participant HTTP as orders.ts
+  participant API as PedidoController
+  participant Val as OrderCustomizationValidator
+  participant SQL as PostgreSQL
+  Cliente->>UI: Confirma carrito
+  UI->>HTTP: Enviar líneas y personalización
+  HTTP->>API: POST /api/pedidos + Bearer
+  API->>API: Autorizar cliente, validar caja
+  API->>SQL: Leer receta/opciones permitidas
+  API->>Val: Validar personalización
+  Val-->>API: Válida o error
+  API->>SQL: fn_generar_numero_pedido y sp_registrar_pedido
+  SQL-->>API: Pedido o excepción de negocio
+  API-->>HTTP: JSON de resultado/error
+  HTTP-->>UI: Mostrar resultado y estado del carrito

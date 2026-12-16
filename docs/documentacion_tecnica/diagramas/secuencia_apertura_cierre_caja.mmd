@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor Staff as Personal autorizado
+  participant UI as CashManagementView
+  participant HTTP as Servicio de caja
+  participant API as CajaController
+  participant PG as PostgreSQL
+  participant SP as sp_abrir_caja o sp_cerrar_caja
+  Staff->>UI: Consulta caja o solicita apertura/cierre
+  UI->>HTTP: Ejecutar acción
+  HTTP->>API: Solicitud autenticada
+  API->>PG: Leer estado/resumen
+  opt Abrir caja
+    API->>SP: Invoca apertura
+    SP->>PG: Valida usuario/estado y registra
+  end
+  opt Cerrar caja
+    API->>SP: Invoca cierre
+    SP->>PG: Valida estado y calcula/cierra caja
+  end
+  PG-->>API: Datos o error
+  API-->>UI: JSON de respuesta

@@ -1,0 +1,42 @@
+flowchart LR
+  subgraph FE["frontend/ · Vue y TypeScript"]
+    FEAPP["src/App.vue · main.ts · style.css"]
+    VIEWS["src/views/ · pantallas"]
+    COMPONENTS["src/components/ · UI reutilizable"]
+    FESVC["src/services/ · API y estado"]
+    ASSETS["src/assets/"]
+  end
+
+  subgraph BE["backend/ · Laravel y PHP"]
+    ROUTES["routes/api.php"]
+    MW["app/Http/Middleware/"]
+    CTRL["app/Http/Controllers/Api/"]
+    MODELS["app/Models/"]
+    SERVICES["app/Services/ · tests/"]
+  end
+
+  subgraph DB["database/scripts/ · PostgreSQL"]
+    TABLES["Tables/"]
+    SQLVIEWS["Views/"]
+    FUNCTIONS["Functions/"]
+    PROCEDURES["Procedure/"]
+    TRIGGERS["Triggers/"]
+    QUERIES["Queries/"]
+  end
+
+  subgraph INFRA["Infraestructura y documentación"]
+    COMPOSE["compose.yaml"]
+    DOCKER["docker/php/Dockerfile"]
+    DOCS["docs/"]
+  end
+
+  FESVC -->|HTTP / JSON| ROUTES
+  ROUTES --> MW
+  MW --> CTRL
+  CTRL --> SERVICES
+  CTRL --> MODELS
+  SERVICES --> MODELS
+  CTRL -->|SQL / CALL| PROCEDURES
+  MODELS -->|Eloquent / SQL| TABLES
+  COMPOSE -. configura .-> BE
+  COMPOSE -. configura .-> DB

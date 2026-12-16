@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph Cliente_servidor[Estilo cliente-servidor verificado]
+    Browser[Navegador y aplicación Vue]
+    API[API Laravel]
+    DB[(PostgreSQL)]
+    Browser -->|HTTP y JSON| API
+    API -->|SQL| DB
+  end
+  subgraph MVC[Organización MVC reconocible en Laravel]
+    R[Rutas API]
+    C[Controladores]
+    M[Modelos Eloquent]
+    R --> C --> M
+  end
+  API --> R
+  M --> DB

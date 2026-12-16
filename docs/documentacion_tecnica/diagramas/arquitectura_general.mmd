@@ -1,0 +1,17 @@
+flowchart LR
+  U[Usuario] --> B[Navegador]
+  B --> V[Vue y TypeScript]
+  V --> H[fetch: servicios HTTP]
+  H -->|Proxy /api en desarrollo| L[Laravel API]
+  L --> R[Rutas y middleware]
+  R --> C[Controladores]
+  C --> M[Modelos Eloquent y consultas]
+  C --> S[Servicios existentes]
+  M --> P[(PostgreSQL)]
+  S --> P
+  P --> Q[Funciones, procedimientos, vistas y triggers]
+  subgraph Compose[Docker Compose]
+    L
+    P
+    G[pgAdmin opcional]
+  end

@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor Staff as Empleado/administrador
+  participant UI as StaffOrdersView
+  participant HTTP as staff-orders.ts
+  participant API as Laravel API
+  participant Auth as Middleware auth/rol
+  participant SQL as PostgreSQL/procedimientos
+  Staff->>UI: Filtra pedidos
+  UI->>HTTP: Solicitar página/estado
+  HTTP->>API: GET /api/pedidos/gestion
+  API->>Auth: Verificar usuario/rol
+  Auth-->>API: Autorizado
+  API->>SQL: Consultar pedidos y detalles
+  SQL-->>API: Registros
+  API-->>UI: JSON paginado
+  Staff->>UI: Ejecuta acción de un pedido
+  UI->>API: Solicitud autenticada
+  API->>Auth: Verificar rol
+  API->>SQL: Ejecutar transición permitida
+  SQL-->>API: Resultado/error
+  API-->>UI: JSON y actualización de fila

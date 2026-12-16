@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Staff as Personal autorizado
+  participant UI as CashManagementView o ReportsView
+  participant API as Controlador caja/reportes
+  participant SP as Procedimiento SQL aplicable
+  participant PG as PostgreSQL
+  Staff->>UI: Solicita estado, apertura, cierre o reporte
+  UI->>API: Solicitud autenticada
+  API->>PG: Consultar estado/resumen
+  PG-->>API: Estado/datos
+  opt Apertura, cierre o reporte
+    API->>SP: Invocar procedimiento
+    SP->>PG: Validar y actualizar resumen
+    PG-->>SP: Resultado
+  end
+  API-->>UI: JSON de estado/totales/error

@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor Staff as Empleado/administrador
+  participant UI as PresentialOrderView
+  participant HTTP as presential-orders.ts
+  participant API as PedidoController
+  participant Registro as sp_registrar_venta_presencial
+  participant Entrega as sp_entregar_pedido_presencial
+  participant PG as PostgreSQL
+  Staff->>UI: Registra venta
+  UI->>HTTP: Artículos y método
+  HTTP->>API: POST /api/pedidos/presenciales + Idempotency-Key
+  API->>Registro: Invoca procedimiento
+  Registro->>PG: Pedido presencial, pago confirmado y venta
+  PG-->>API: Resultado
+  API-->>UI: Pedido creado
+  Staff->>UI: Entrega pedido
+  UI->>API: POST /api/pedidos/{id}/entregar-presencial
+  API->>Entrega: ID pedido y actor
+  Entrega->>PG: Validar tipo/estado y entregar
+  PG-->>API: Resultado/error
+  API-->>UI: JSON; no hay segundo cobro

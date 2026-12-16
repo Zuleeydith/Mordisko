@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor Staff as Personal autorizado
+  participant UI as Gestión de pedidos
+  participant API as Endpoint de pago
+  participant Auth as Middleware
+  participant SP as sp_confirmar_pago
+  participant PG as PostgreSQL
+  Staff->>UI: Confirma pago de pedido de plataforma elegible
+  UI->>API: POST autenticado
+  API->>Auth: Comprobar rol
+  Auth-->>API: Autorizado
+  API->>SP: Invocar para pedido/actor
+  SP->>PG: Validar estado y pago; registrar confirmación/venta
+  PG-->>SP: Resultado/error
+  SP-->>API: Resultado
+  API-->>UI: JSON
+  UI->>UI: Actualizar pedido

@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph Frontend
+    V[Views/componentes Vue]
+    H[Servicios HTTP]
+    V --> H
+  end
+  H -->|HTTP JSON| R[Rutas API Laravel]
+  subgraph Backend
+    MW[Middleware auth/rol]
+    C[Controladores]
+    S[Servicios de aplicación existentes]
+    M[Modelos Eloquent]
+    R --> MW --> C
+    C --> S
+    C --> M
+    S --> M
+  end
+  M --> DB[(PostgreSQL)]
+  C -. Procedimientos/consultas en algunos flujos .-> DB
